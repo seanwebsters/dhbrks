@@ -6,7 +6,7 @@
 const INK = '#2b160f';
 const RED = '#e2382b';
 
-export const BRAND = { head: '/brand/mascot-head.webp', pizza: '/brand/mascot-pizza.webp', logo: '/brand/logo.webp' };
+export const BRAND = { head: '/brand/mascot-head.svg', pizza: '/brand/mascot-pizza.svg', logo: '/brand/logo.svg' };
 
 export type Mood = 'happy' | 'wow' | 'wink' | 'sad';
 

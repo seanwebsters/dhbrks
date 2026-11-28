@@ -1,6 +1,6 @@
 // Doughbrik's offline cache: network-first for pages, cache-first for built assets.
-const CACHE = 'doughbriks-v1';
-const CORE = ['/', '/index.html', '/manifest.webmanifest', '/brand/logo.webp', '/brand/mascot-head.webp', '/brand/mascot-pizza.webp', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'doughbriks-v2';
+const CORE = ['/', '/index.html', '/manifest.webmanifest', '/brand/logo.svg', '/brand/mascot-head.svg', '/brand/mascot-pizza.svg', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

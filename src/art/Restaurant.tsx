@@ -59,7 +59,7 @@ export const Restaurant = memo(function Restaurant({ upgrades: u, city, rating, 
   const seated = Math.min(6, 1 + Math.floor(rating / 3));
 
   return (
-    <svg viewBox={viewBox ?? "35 -130 335 650"} className={`restaurant ${still ? 'still' : ''}`} preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={viewBox ?? "35 -178 335 650"} className={`restaurant ${still ? 'still' : ''}`} preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={pal.sky[0]} />
@@ -672,7 +672,7 @@ function RoofSign({ level }: { level: number }) {
         <path d="M-30 -6 V4 M30 -6 V4" stroke={INK} strokeWidth="3" />
       </g>
     );
-  const w = level >= 2 ? 200 : 150;
+  const w = level >= 2 ? 178 : 140;
   const h = w * (335 / 441);
   const bulbs = level >= 2 ? 22 : 14;
   return (
