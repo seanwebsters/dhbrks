@@ -14,6 +14,14 @@ async function svgImage(el: ReactElement, w: number, h: number): Promise<HTMLIma
   svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   svg.setAttribute('width', String(w));
   svg.setAttribute('height', String(h));
+  // inline brand artwork so it survives the data-URL round trip
+  await Promise.all([...svg.querySelectorAll('image')].map(async (im) => {
+    const href = im.getAttribute('href');
+    if (!href || href.startsWith('data:')) return;
+    const blob = await (await fetch(href)).blob();
+    const data: string = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result as string); r.readAsDataURL(blob); });
+    im.setAttribute('href', data);
+  }));
   const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML);
   root.unmount();
   const img = new Image();
@@ -110,9 +118,9 @@ export async function shareLevelCard(o: { level: number; mode: string; stars: nu
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d')!;
   frame(ctx, W, H);
-  await drawLogo(ctx, W, 100, 250);
+  await drawLogo(ctx, W, 96, 215);
   const title = o.mode === 'rush' ? 'PIZZA RUSH' : o.mode === 'daily' ? 'DAILY CHALLENGE' : o.mode === 'event' ? 'CREATOR COLLAB' : `LEVEL ${o.level}`;
-  stroked(ctx, title, W / 2, 330, 64, '#ffc53d');
+  stroked(ctx, title, W / 2, 345, 58, '#ffc53d');
   if (o.mode !== 'rush') [0, 1, 2].forEach((i) => drawStar(ctx, W / 2 + (i - 1) * 120, i === 1 ? 420 : 440, i === 1 ? 54 : 44, i < o.stars));
   if (o.outfit === 'classic') {
     const m = await loadImg(BRAND.pizza);
@@ -123,8 +131,9 @@ export async function shareLevelCard(o: { level: number; mode: string; stars: nu
     ctx.drawImage(m, W / 2 - 115, 490, 230, 340);
   }
   stroked(ctx, o.score.toLocaleString(), W / 2, 885, 70, '#fff4dd');
+  ctx.fillStyle = '#e2382b'; roundRect(ctx, W / 2 - 220, H - 74, 440, 52, 26); ctx.fill();
   ctx.font = '600 30px "Fredoka"'; ctx.fillStyle = '#fff4dd'; ctx.textAlign = 'center';
-  ctx.fillText('Can you beat my score?', W / 2, H - 34);
+  ctx.fillText('Can you beat my score?', W / 2, H - 38);
   await deliver(c, `doughbriks-${o.mode}-${o.level}.png`, `I scored ${o.score.toLocaleString()} in Doughbrik's Pizza: The Game! Can you beat it?`);
 }
 
@@ -150,7 +159,8 @@ export async function sharePizzaCard(o: { name: string; sauce: string; crust: st
     ctx.font = '24px "Lilita One"'; ctx.fillStyle = '#7a5a34'; ctx.fillText(label.toUpperCase(), x, 880);
     for (let k = 0; k < 5; k++) { ctx.fillStyle = k < v ? '#e2382b' : '#e9cc98'; roundRect(ctx, x - 62 + k * 26, 890, 20, 12, 5); ctx.fill(); }
   });
-  ctx.font = '600 30px "Fredoka"'; ctx.fillStyle = '#fff4dd';
-  ctx.fillText('Design yours in Doughbrik\'s Pizza: The Game', W / 2, H - 34);
+  ctx.fillStyle = '#e2382b'; roundRect(ctx, 40, H - 74, W - 80, 52, 26); ctx.fill();
+  ctx.font = '600 28px "Fredoka"'; ctx.fillStyle = '#fff4dd';
+  ctx.fillText('Design yours in Doughbrik\'s Pizza: The Game', W / 2, H - 38);
   await deliver(c, `doughbriks-${o.name.replace(/\W+/g, '-').toLowerCase() || 'pizza'}.png`, `Check out my pizza "${o.name}" from Doughbrik's Pizza Lab!`);
 }

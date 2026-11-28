@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import qrcode from 'qrcode-generator';
 import { useMemo, useState } from 'react';
 import { Points, Star } from '../art/Icons';
-import { Mascot } from '../art/Mascot';
+import { BRAND, Mascot } from '../art/Mascot';
 import { sfx, haptic } from '../audio/sfx';
 import { REWARDS, type RewardDef } from '../game/catalog';
 import { useGame, type Redemption } from '../state/store';
@@ -39,6 +39,7 @@ export function Rewards() {
       <div className="page">
         <div className="page-body scroll">
           <div className="rewards-hero">
+            <img className="rewards-logo" src={BRAND.logo} alt="Doughbrik's" />
             <div className="script stroke-sm cream" style={{ fontSize: 40, lineHeight: 0.9 }}>Real World Rewards</div>
             <div className="demo-banner">
               <span className="demo-tag">DEMO</span>

@@ -5,7 +5,7 @@
 import { memo, type ReactNode } from 'react';
 import type { CityId } from '../game/levels';
 import { cityById } from '../game/catalog';
-import { Mascot } from './Mascot';
+import { BRAND, Mascot } from './Mascot';
 
 const INK = '#2b160f';
 const TW = 22, TH = 11, OX = 200, OY = 168;
@@ -672,27 +672,24 @@ function RoofSign({ level }: { level: number }) {
         <path d="M-30 -6 V4 M30 -6 V4" stroke={INK} strokeWidth="3" />
       </g>
     );
+  const w = level >= 2 ? 200 : 150;
+  const h = w * (335 / 441);
+  const bulbs = level >= 2 ? 22 : 14;
   return (
     <g transform={`translate(${x} ${y})`}>
       {level >= 2 && (
-        <g transform="translate(0 -40)">
-          <circle cx="0" cy="-34" r="40" fill="#fff4dd" stroke={INK} strokeWidth="3" />
-          <circle cx="0" cy="-34" r="34" fill="none" stroke="#e2382b" strokeWidth="4" />
-          <g transform="translate(-34 -70)"><Mascot outfit="classic" size={68} /></g>
+        <g opacity=".5">
+          <path d="M-60 0 L-150 -230 L-110 -240 Z" fill="#fff6c8" />
+          <path d="M60 0 L150 -230 L110 -240 Z" fill="#fff6c8" />
         </g>
       )}
-      <rect x="-70" y="-44" width="140" height="40" rx="8" fill="#e2382b" stroke={INK} strokeWidth="2.5" />
-      <rect x="-64" y="-38" width="128" height="28" rx="5" fill="#fff4dd" stroke={INK} strokeWidth="1.5" />
-      <text x="0" y="-17" textAnchor="middle" fontFamily="Lilita One" fontSize="19" fill="#e2382b" stroke={INK} strokeWidth=".8">DOUGHBRIK'S</text>
-      {Array.from({ length: 16 }).map((_, i) => {
-        const t = i / 16;
-        const px = t < 0.5 ? -66 + t * 2 * 132 : 66 - (t - 0.5) * 2 * 132;
-        const py = t < 0.5 ? -42 : -6;
-        return <circle key={i} cx={px} cy={py} r="2.4" fill="#ffe08a" stroke={INK} strokeWidth=".6" className="bulb" style={{ animationDelay: `${(i % 4) * 0.15}s` }} />;
+      <path d={`M${-w * 0.28} -8 V6 M${w * 0.28} -8 V6`} stroke={INK} strokeWidth="4" />
+      <rect x={-w * 0.36} y="-10" width={w * 0.72} height="6" rx="3" fill="#7a3a1a" stroke={INK} strokeWidth="1.5" />
+      <image href={BRAND.logo} x={-w / 2} y={-h - 8} width={w} height={h} />
+      {Array.from({ length: bulbs }).map((_, i) => {
+        const px = -w * 0.42 + (i / (bulbs - 1)) * w * 0.84;
+        return <circle key={i} cx={px} cy="-7" r="2.6" fill="#ffe08a" stroke={INK} strokeWidth=".6" className="bulb" style={{ animationDelay: `${(i % 4) * 0.15}s` }} />;
       })}
-      <path d="M-40 -4 V6 M40 -4 V6" stroke={INK} strokeWidth="3" />
-      <rect x="-28" y="-4" width="56" height="12" rx="3" fill="#1f4d3a" stroke={INK} strokeWidth="1.5" />
-      <text x="0" y="5" textAnchor="middle" fontFamily="Lilita One" fontSize="8" fill="#ffc53d">PIZZA · SINCE TODAY</text>
     </g>
   );
 }

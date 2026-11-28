@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { CityBackdrop } from '../art/Restaurant';
-import { Mascot } from '../art/Mascot';
+import { MascotBadge } from '../art/Mascot';
 import { Coin, Lock, Star } from '../art/Icons';
 import { sfx } from '../audio/sfx';
 import { CITIES, type City } from '../game/catalog';
@@ -72,7 +72,7 @@ export function MapScreen() {
                   <div key={l.id} className="node-wrap" style={{ left: `${NODE_X[i]}%`, top: NODE_Y[i] }}>
                     {current && (
                       <motion.div className="node-avatar" animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-                        <div className="avatar-ring"><Mascot outfit={s.outfit} size={46} style={{ marginTop: 6 }} /></div>
+                        <MascotBadge outfit={s.outfit} size={54} />
                       </motion.div>
                     )}
                     <button className={`node ${done ? 'done' : ''} ${current ? 'current' : ''} ${!avail ? 'locked' : ''} ${l.hard ? 'hard' : ''}`}

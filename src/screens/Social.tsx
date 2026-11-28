@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { BoosterIcon, Coin, SideIcon, Star } from '../art/Icons';
-import { Mascot } from '../art/Mascot';
+import { Mascot, MascotBadge } from '../art/Mascot';
 import { sfx } from '../audio/sfx';
 import { mulberry32 } from '../game/engine';
 import { LEVELS, dailyLevel, eventLevel } from '../game/levels';
@@ -67,7 +67,7 @@ function Row({ p, rank }: { p: Player; rank: number }) {
   return (
     <motion.div className={`lb-row ${p.me ? 'me' : ''}`} layout>
       <div className={`lb-rank display r${rank}`}>{rank}</div>
-      <div className="lb-av" style={{ background: p.color }}><Mascot outfit={p.outfit} size={38} style={{ marginTop: 6 }} /></div>
+      <MascotBadge outfit={p.outfit} size={42} bg={p.color} />
       <div className="lb-name">
         <div className="display">{p.me ? `${p.name} (you)` : p.name}</div>
         <div className="fine">Level {Math.min(40, p.level)}</div>
@@ -129,7 +129,7 @@ function Friends() {
       <div className="display cream" style={{ fontSize: 20, margin: '4px 4px 0' }}>Friend Challenges</div>
       {list.map((f) => (
         <div key={f.name} className="lb-row">
-          <div className="lb-av" style={{ background: f.color }}><Mascot outfit={f.outfit} size={38} style={{ marginTop: 6 }} /></div>
+          <MascotBadge outfit={f.outfit} size={42} bg={f.color} />
           <div className="lb-name"><div className="display">{f.name}</div><div className="fine">Level {f.level} · {f.score} ★ this week</div></div>
           <button className="btn tiny gold" onClick={() => { sfx.tap(); setChallenge({ friend: f.name }); }}>Challenge</button>
         </div>
@@ -207,7 +207,7 @@ function Events() {
       {/* Creator collab */}
       <div className="event-card creator">
         <div className="ec-top">
-          <div className="creator-av"><Mascot outfit="neon" size={50} style={{ marginTop: 6 }} /></div>
+          <MascotBadge outfit="neon" size={54} bg="#ff4fd8" />
           <div><div className="fine">CREATOR COLLAB</div><div className="display" style={{ fontSize: 20 }}>Chef Nova's Neon Nights</div></div>
         </div>
         <div className="fine">Three levels designed by guest creator Chef Nova. Finish all three to unlock the <b>Neon Visor</b> outfit.</div>
