@@ -395,7 +395,7 @@ export function GameScreen({ level, mode, tutorial, onExit, onNext, onRetry }: {
     if (phase !== 'play' || paused) return;
     const p = posFromEvent(e);
     if (!p) return;
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } catch { /* synthetic or stale pointer */ }
     drag.current = { p, x: e.clientX, y: e.clientY };
   };
   const onMove = (e: React.PointerEvent) => {
