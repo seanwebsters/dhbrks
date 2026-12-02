@@ -77,7 +77,7 @@ export const Restaurant = memo(function Restaurant({ upgrades: u, city, rating, 
   const seated = Math.min(6, 1 + Math.floor(rating / 3));
 
   return (
-    <svg viewBox={viewBox ?? "35 -178 335 650"} className={`restaurant ${still ? 'still' : ''}`} preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={viewBox ?? "35 -178 335 650"} className={`restaurant ${still ? "still" : ""}`} preserveAspectRatio="xMidYMin slice">
       <defs>
         <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={pal.sky[0]} />
